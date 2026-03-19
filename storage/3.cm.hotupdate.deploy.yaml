@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: hotupdate-deploy
+  name: hotupdate-deploy
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: hotupdate-deploy
+  template:
+    metadata:
+      labels:
+        app: hotupdate-deploy
+    spec:
+      containers:
+      - image: nginx:latest
+        imagePullPolicy: IfNotPresent
+        name: nginx
+        volumeMounts:
+        - name: config-volume
+          mountPath: /etc/nginx/conf.d/
+      volumes:
+      - name: config-volume
+        configMap:
+          name: default-nginx

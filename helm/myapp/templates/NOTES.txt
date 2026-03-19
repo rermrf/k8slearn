@@ -1,0 +1,5 @@
+1、这是一个测试的 myapp chart
+
+2、myapp release 名字：myapp-test-{{ now | date "20060102030405" }}-deploy
+
+3、service 名字：myapp-test-{{ now | date "20060102030405" }}-svc

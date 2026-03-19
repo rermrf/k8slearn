@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: rs-me-exists-demo
+spec:
+  selector:
+    matchExpressions:
+      - key: app
+        operator: Exists
+  template:
+    metadata:
+      labels:
+        app: spring-k8s
+    spec:
+      containers:
+        - name: rs-me-exists-demo-container
+          image: wangyanglinux/myapp:v1.0
+          ports: 
+            - containerPort: 80

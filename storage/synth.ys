@@ -1,0 +1,23 @@
+# 读取设计文件
+read_verilog counter.v
+
+# 设置顶层模块
+hierarchy -top counter
+
+# 通用综合流程（适用于任何 FPGA/ASIC）
+synth
+
+# 优化清理
+opt_clean -purge
+
+# 输出综合后的门级网表（用于 Vivado）
+write_verilog -noattr synth_counter.v
+
+# 输出 EDIF（Vivado 更推荐）
+write_edif synth_counter.edif
+
+# 输出资源统计
+stat
+
+# 可选：图形化显示设计结构
+# show

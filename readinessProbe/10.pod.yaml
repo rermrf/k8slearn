@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata: 
+  name: lifecyle-httpget-pod
+  labels:
+    name: lifecyle-httpget-pod
+spec:
+  containers:
+  - name: lifecycle-httpget-container
+    image: wangyanglinux/myapp:v1.0
+    ports: 
+      - containerPort: 80
+    lifecycle: 
+      postStart:
+        httpGet:
+          host: 192.168.0.129
+          path: index.html
+          port: 1234
+      preStop:
+        httpGet:
+          host: 192.168.0.129
+          path: hostname.html
+          port: 1234

@@ -1,0 +1,13 @@
+# Default values for myapp
+# This is a YAML-formatted file
+# Declare variables to be passsed into your templates.
+
+replicaCount: 5
+  
+image:
+  repository: wangyanglinux/myapp
+  tag: "v1.0"
+
+service:
+  type: NodePort
+  nodeport: 32321

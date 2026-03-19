@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: rs-ml-demo
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: rs-ml-demo
+      domain: xinxianghf
+  template:
+    metadata:
+      labels:
+        app: rs-ml-demo
+        domain: xinxianghf
+        version: v1
+    spec:
+      containers:
+      - name: rc-demo-container
+        image: wangyanglinux/myapp:v1.0
+        env:
+        - name: GET_HOST_FROM
+          value: dns
+        ports:
+        - containerPort: 80
